@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: abhinaya-portfolio
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CONTACT_ADMIN_TOKEN
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://abhinaya-portfolio.onrender.com
